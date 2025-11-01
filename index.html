@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mrs Gulshad Education University</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: #1e1e1e;
+      background-color: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    /* ===== ЖИВОЙ NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: transparent;
+      transition: all 0.4s ease;
+    }
+    .navbar.active {
+      background: rgba(59, 45, 48, 0.95);
+      padding: 12px 40px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+    }
+    .navbar.active .logo { font-size: 20px; }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .navbar.active .nav-links a { color: #fdfdfd; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: #e48ca5;
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: #e48ca5; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: #e48ca5; }
+    .nav-links a.active::after { width: 100%; }
+
+    /* ===== Секции ===== */
+    .section { padding: 60px 20px; text-align: center; }
+
+    /* Главная */
+    #main {
+      position: relative;
+      background:
+            url('https://images.unsplash.com/photo-1641160616553-a9d21a846e49?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y29sbGVnZSUyMGJ1aWxkaW5nfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=3000')
+            center/cover no-repeat;
+
+      color: #fff;
+      height: 80vh;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-direction: column;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      padding-top: 120px;
+    }
+    #main::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(2px);
+      z-index: 1;
+    }
+    #main .center-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+      padding: 20px;
+    }
+    .center-content h1 { font-size: 3rem; margin-bottom: 15px; }
+    .center-content p { font-size: 1.3rem; margin-bottom: 25px; }
+
+    /* Палитра секций */
+    #catalog { background-color: #f9f3f5; }
+    #schedule { background-color: #f3f3f3; }
+    #reviews { background-color: #fdf0f4; }
+    #contact { background-color: #f3f3f3; }
+
+    /* Каталог */
+    .catalog h1, .schedule h1, .reviews h1, .contact h1 {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      color: #3b2d30;
+    }
+    .catalog-intro { font-size: 1.2rem; color: #555; margin-bottom: 40px; }
+    .filter { margin-bottom: 30px; }
+    .filter button {
+      background: #a63c5a;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      margin: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .filter button:hover { background: #c25572; transform: scale(1.05); }
+
+    .course-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .course-card {
+      background: #fff5f7;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+    }
+    .course-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 12px 25px rgba(166,60,90,0.35);
+    }
+    .course-card h2 { color: #a63c5a; margin-bottom: 15px; }
+    .course-desc { color: #4a3c3f; font-size: 1rem; margin-bottom: 20px; line-height: 1.5; }
+    .course-footer { margin-top: auto; text-align: center; }
+    .course-price {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #a63c5a;
+      margin-bottom: 15px;
+    }
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      background-color: #a63c5a;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn:hover { background-color: #c25572; transform: scale(1.05); }
+
+    .course-card.hide { opacity: 0; transform: scale(0.9); pointer-events: none; }
+    .course-card.none { display: none; }
+
+    /* Таблица */
+    .schedule-table {
+      max-width: 800px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .schedule-table th, .schedule-table td {
+      padding: 15px; text-align: center;
+    }
+    .schedule-table th { background: #a63c5a; color: #fff; font-size: 1.1rem; }
+    .schedule-table tr:nth-child(even) { background: #fdf0f4; }
+    .schedule-table tr:nth-child(odd) { background: #fff; }
+    .schedule-table td { color: #333; font-weight: 500; }
+
+    /* Отзывы */
+    .review {
+      max-width: 800px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      text-align: left;
+    }
+    .review p { margin: 0; font-style: italic; }
+    .review span { display: block; margin-top: 10px; font-weight: 600; color: #a63c5a; }
+
+    /* Контакты */
+    form {
+      max-width: 600px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 15px;
+    }
+    form input, form textarea {
+      padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem;
+    }
+    form button {
+      background: #a63c5a; color: #fff;
+      border: none; padding: 12px; border-radius: 8px;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    form button:hover { background: #c25572; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Mrs Gulshad Education</div>
+    <ul class="nav-links">
+      <li><a href="#main" class="active">Main</a></li>
+      <li><a href="#catalog">Catalog</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Главная -->
+    <section id="main">
+      <div class="center-content">
+        <h1>Welcome to Mrs Gulshad Education University</h1>
+        <p>Your path to knowledge, growth, and success starts here.</p>
+      </div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog" class="section catalog">
+      <h1>Our English Courses</h1>
+      <p class="catalog-intro">Transform your future with world-class English education.</p>
+      <div class="filter">
+        <button onclick="filterCourses('all')">All</button>
+        <button onclick="filterCourses('beginner')">Beginner</button>
+        <button onclick="filterCourses('business')">Business</button>
+        <button onclick="filterCourses('exam')">Exams</button>
+        <button onclick="filterCourses('travel')">Travel</button>
+      </div>
+      <div class="course-list">
+        <div class="course-card beginner"><h2>English for Beginners</h2><p class="course-desc">Master essential vocabulary, grammar, and speaking skills.</p><div class="course-footer"><div class="course-price">$199</div><a href="#contact" class="btn">Enroll Now</a></div></div>
+        <div class="course-card business"><h2>Business English Pro</h2><p class="course-desc">Learn communication, negotiation, and presentation skills.</p><div class="course-footer"><div class="course-price">$299</div><a href="#contact" class="btn">Start Today</a></div></div>
+        <div class="course-card exam"><h2>IELTS Excellence</h2><p class="course-desc">Get top IELTS score with strategies and mock exams.</p><div class="course-footer"><div class="course-price">$349</div><a href="#contact" class="btn">Get Ready</a></div></div>
+        <div class="course-card business"><h2>Fluent Conversation Mastery</h2><p class="course-desc">Speak fluently with accent training and practice.</p><div class="course-footer"><div class="course-price">$259</div><a href="#contact" class="btn">Join Now</a></div></div>
+        <div class="course-card exam"><h2>Academic Writing</h2><p class="course-desc">Master essays, research papers, and academic texts.</p><div class="course-footer"><div class="course-price">$279</div><a href="#contact" class="btn">Register</a></div></div>
+        <div class="course-card travel"><h2>Travel English Essentials</h2><p class="course-desc">Communicate easily while traveling abroad.</p><div class="course-footer"><div class="course-price">$149</div><a href="#contact" class="btn">Sign Up</a></div></div>
+      </div>
+    </section>
+
+    <!-- Расписание -->
+    <section id="schedule" class="section">
+      <h1>Weekly Schedule</h1>
+      <table class="schedule-table">
+        <tr><th>Day</th><th>Morning</th><th>Afternoon</th><th>Evening</th></tr>
+        <tr><td>Monday</td><td>English for Beginners</td><td>Business English Pro</td><td>IELTS Excellence</td></tr>
+        <tr><td>Tuesday</td><td>Fluent Conversation Mastery</td><td>Academic Writing</td><td>Travel English Essentials</td></tr>
+        <tr><td>Wednesday</td><td>English for Beginners</td><td>Business English Pro</td><td>IELTS Excellence</td></tr>
+        <tr><td>Thursday</td><td>Fluent Conversation Mastery</td><td>Academic Writing</td><td>Travel English Essentials</td></tr>
+        <tr><td>Friday</td><td>English for Beginners</td><td>Business English Pro</td><td>IELTS Excellence</td></tr>
+      </table>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews" class="section">
+      <h1>Student Reviews</h1>
+      <div class="review"><p>"I improved my English in just 3 months and passed IELTS with 7.5!"</p><span>- Alisher, Uzbekistan</span></div>
+      <div class="review"><p>"Business English Pro gave me confidence in international meetings."</p><span>- Aisha, UAE</span></div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="section">
+      <h1>Contact Us</h1>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Живой navbar
+    const navbar = document.querySelector(".navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add("active");
+      } else {
+        navbar.classList.remove("active");
+      }
+    });
+
+    // Подсветка активного раздела
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-links a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+          current = section.getAttribute("id");
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+
+    // Фильтр курсов
+    function filterCourses(type) {
+      const courses = document.querySelectorAll(".course-card");
+      courses.forEach(course => {
+        if (type === "all" || course.classList.contains(type)) {
+          course.classList.remove("hide", "none");
+        } else {
+          course.classList.add("hide");
+          setTimeout(() => course.classList.add("none"), 300);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
